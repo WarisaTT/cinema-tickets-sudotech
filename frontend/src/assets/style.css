@@ -1,0 +1,1161 @@
+/* ==========================================================================
+   ระบบการตั้งค่าสไตล์ธีมหลัก (Design System Tokens)
+   ========================================================================== */
+:root {
+  /* กำหนดโทนสีพื้นผิว สีพื้นหลัง และการเล่นสีแบบไซเบอร์พรีเมียม */
+  --bg-primary: #080b11;      /* สีพื้นหลังหลักของเว็บไซต์ - น้ำเงินเข้มเกือบดำ */
+  --bg-secondary: #0f131e;    /* สีพื้นหลังของกล่องและส่วนประกอบย่อย */
+  --bg-glass: rgba(15, 19, 30, 0.65); /* พื้นหลังกระจกฝ้ากึ่งโปร่งใส (Glassmorphism) */
+  --border-glass: rgba(255, 255, 255, 0.08); /* สีกรอบกระจกที่ให้มิติบางๆ */
+  
+  /* โทนสีสถานะและปุ่มควบคุม */
+  --color-primary: #3b82f6;   /* สีฟ้านีออน - ปุ่มชำระเงินและปุ่มเลือก */
+  --color-primary-hover: #2563eb;
+  --color-accent: #f59e0b;    /* สีส้มทอง - สีสถานะการล็อกที่นั่งและคูปอง */
+  --color-accent-hover: #d97706;
+  
+  /* สีเก้าอี้และผังที่นั่งตามโจทย์ระบุ */
+  --color-seat-available: #10b981;  /* สีเขียวสำหรับที่นั่งว่างพร้อมเลือก */
+  --color-seat-locked: #a855f7;     /* สีม่วงนีออนสำหรับการล็อกรอชำระเงินชั่วคราว */
+  --color-seat-booked: #ef4444;     /* สีแดงสำหรับการจองสำเร็จแล้ว */
+  --color-seat-unavailable: #374151;/* สีเทาเข้มสำหรับเก้าอี้ที่ใช้งานไม่ได้ */
+  
+  /* ข้อความและมิติตัวหนังสือ */
+  --text-main: #f3f4f6;       /* สีขาวนวลเพื่อให้อ่านง่ายสบายตา */
+  --text-muted: #9ca3af;      /* สีเทาปนสำหรับคำอธิบายเสริม */
+  
+  /* ฟอนต์นำเข้า */
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* ==========================================================================
+   การรีเซ็ตและตั้งค่าพื้นฐานของบอดี้ (Global Styles)
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  /* สร้างเมชเกรเดียนท์ลึกลับสะกดสายตาที่ขอบหลังจอ */
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(37, 99, 235, 0.1) 0px, transparent 50%),
+    radial-gradient(at 90% 80%, rgba(245, 158, 11, 0.07) 0px, transparent 50%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* ปรับแต่งแถบเลื่อน Scrollbar ของเบราว์เซอร์ให้กลมกลืนกับธีมเว็บ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   โครงสร้างเมนูกลาสฟิสม์และแถบเนวิเกชั่น (Glassmorphism Navbar)
+   ========================================================================== */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  margin: 1rem 2rem;
+  height: 70px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ffffff 0%, var(--text-muted) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-item {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item:hover, .nav-item.active {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.user-profile-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  padding: 0.25rem 0.75rem;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background 0.3s;
+}
+
+.user-profile-menu:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-primary);
+}
+
+/* ==========================================================================
+   คอมโพเนนต์หน้าล็อกอิน (Login Screen Styles)
+   ========================================================================== */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px);
+  padding: 2rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.login-logo {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  display: inline-block;
+  animation: float 4s ease-in-out infinite;
+}
+
+.login-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2.5rem;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background-color: #ffffff;
+  color: #1f2937;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+}
+
+.google-btn:hover {
+  background-color: #f3f4f6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(255, 255, 255, 0.15);
+}
+
+.google-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ตัวจำลองหน้าต่างเลือกบัญชีผู้ใช้เมื่อทำรายการแบบจำลอง */
+.mock-accounts-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+.accounts-card {
+  width: 90%;
+  max-width: 400px;
+  padding: 2rem;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+  margin-bottom: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.account-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-primary);
+  transform: translateX(5px);
+}
+
+.account-role-tag {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.tag-admin {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.tag-user {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+/* ==========================================================================
+   รายการภาพยนตร์และส่วนเลือกรอบฉาย (Movies & Showtimes Styles)
+   ========================================================================== */
+.movies-section {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 2px;
+}
+
+/* การสร้าง Layout แบบ Responsive Grid สำหรับแผงการ์ดหนัง */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.movie-card {
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.movie-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(59, 130, 246, 0.3);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(59, 130, 246, 0.1);
+}
+
+.movie-card.selected {
+  position: relative;
+  border-color: var(--color-primary);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(59, 130, 246, 0.3);
+  background: rgba(59, 130, 246, 0.04);
+}
+
+/* เน้นขอบรูปภาพยนตร์ที่ถูกเลือกด้วยกรอบนีออนสีฟ้า */
+.movie-card.selected .movie-img-container {
+  outline: 3px solid var(--color-primary);
+  outline-offset: -3px;
+}
+
+/* แถบนีออนบ่งชี้ระดับบนของการ์ดภาพยนตร์ที่เลือก */
+.movie-card.selected::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  z-index: 10;
+}
+
+.movie-img-container {
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  position: relative;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.movie-card:hover .movie-poster, .movie-card.selected .movie-poster {
+  transform: scale(1.05);
+}
+
+.movie-info {
+  padding: 1.25rem;
+}
+
+.movie-title {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.movie-meta-tags {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.meta-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+}
+
+.tag-rating {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-accent);
+}
+
+/* ส่วนตัวเลือกวันและรอบฉายตามต้นฉบับรูป Mockup */
+.showtime-selector-panel {
+  padding: 2.5rem;
+  margin-top: 2rem;
+}
+
+.date-tabs-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.date-tab {
+  flex: 1;
+  min-width: 110px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.date-tab:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.date-tab.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.date-tab-day {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.date-tab.active .date-tab-day {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.date-tab-date {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 1rem;
+}
+
+.time-slot-btn {
+  padding: 1rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.time-slot-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.time-slot-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+/* ==========================================================================
+   ผังหน้าจอที่นั่งและแถบประมวลผลการจอง (Seat Map View Styles)
+   ========================================================================== */
+.seat-map-container {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .seat-map-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.seat-grid-card {
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+/* การฉายแสงของเงาโค้งกระจกสะท้อนจากโปรเจกต์ชันหน้าจอโรงหนัง */
+.cinema-screen-container {
+  width: 80%;
+  margin-bottom: 3.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.cinema-screen-arc {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, transparent 5%, var(--color-primary) 50%, transparent 95%);
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5), 0 8px 40px rgba(59, 130, 246, 0.2);
+  margin-bottom: 0.75rem;
+}
+
+.cinema-screen-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.2em;
+}
+
+/* ตารางและขนาดผังที่นั่งพร้อมทางเดินเกื้อหนุนตรงกลาง */
+.seats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 3rem;
+}
+
+.seats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.row-label {
+  width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.seat-box {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* การสร้างทางเดินคั่นตรงกลางระหว่างเก้าอี้คอลัมน์ที่ 6 และ 7 */
+.seat-box:nth-child(7) {
+  margin-left: 1.5rem;
+}
+
+/* สีสถานะของเก้าอี้แต่ละด่าน */
+.seat-box.available {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-seat-available);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.seat-box.available:hover {
+  background: var(--color-seat-available);
+  color: #ffffff;
+  transform: scale(1.15);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.seat-box.selected {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+.seat-box.locked {
+  background: rgba(168, 85, 247, 0.12);
+  color: var(--color-seat-locked);
+  border-color: rgba(168, 85, 247, 0.35);
+  cursor: not-allowed;
+}
+
+.seat-box.locked-by-me {
+  background: rgba(168, 85, 247, 0.35); /* สีม่วงนีออนแบบกึ่งโปร่งใส */
+  color: var(--color-seat-locked);      /* ตัวหนังสือสีม่วงเพื่อให้เป็นสีเดียวกัน */
+  border-color: var(--color-seat-locked);
+  transform: scale(1.1);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+  cursor: not-allowed;
+}
+
+.seat-box.booked {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-seat-booked);
+  border-color: rgba(239, 68, 68, 0.25);
+  cursor: not-allowed;
+}
+
+.seat-box.unavailable {
+  background: var(--color-seat-unavailable);
+  color: rgba(255, 255, 255, 0.15);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+/* แถบอธิบายสัญลักษณ์เก้าอี้ด้านล่างผัง */
+.seats-legend {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.legend-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ==========================================================================
+   รายละเอียดการสรุปข้อมูลตั๋ว (Booking Summary Sidebar)
+   ========================================================================== */
+.booking-summary-sidebar {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: fit-content;
+}
+
+.timer-box-red {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  color: #f87171;
+  animation: pulse 2s infinite;
+}
+
+.timer-title {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.timer-countdown {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.summary-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1.5rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+.summary-label {
+  color: var(--text-muted);
+}
+
+.summary-value {
+  font-weight: 600;
+}
+
+.summary-movie-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.summary-seats-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+}
+
+.seat-pill {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-accent);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.seat-pill.locked {
+  background: rgba(168, 85, 247, 0.15);
+  color: var(--color-seat-locked);
+  border-color: rgba(168, 85, 247, 0.25);
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 0.5rem;
+}
+
+.total-price {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-link-cancel {
+  display: block;
+  text-align: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+}
+
+.btn-link-cancel:hover {
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   หน้าประมวลผลสำเร็จและล็อกหมดอายุ (Success & Timeout Views Styles)
+   ========================================================================== */
+.status-view-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 120px);
+  padding: 2rem;
+}
+
+.status-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+}
+
+.status-icon-circle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 2.5rem;
+}
+
+.icon-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-seat-available);
+  border: 2px solid var(--color-seat-available);
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.icon-timeout {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+.status-title {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.status-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.status-details-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.status-detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.status-detail-item:last-child {
+  margin-bottom: 0;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  padding-top: 0.75rem;
+  font-weight: 700;
+}
+
+.status-detail-label {
+  color: var(--text-muted);
+}
+
+.status-buttons-container {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-secondary {
+  flex: 1;
+  padding: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ==========================================================================
+   แผงควบคุมระบบตรวจสอบของแอดมิน (Admin Panel Dashboard Styles)
+   ========================================================================== */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 100px);
+  margin: 1rem 2rem;
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-sidebar {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: fit-content;
+}
+
+.admin-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.admin-menu-item:hover, .admin-menu-item.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.admin-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.admin-filters-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem;
+  align-items: center;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.filter-input {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  min-width: 140px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.filter-input:focus {
+  border-color: var(--color-primary);
+}
+
+.admin-table-container {
+  overflow-x: auto;
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.admin-table th {
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.admin-table td {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.admin-table tr:hover {
+  background: rgba(255, 255, 255, 0.01);
+}
+
+/* ไอคอนสถานะสติ๊กเกอร์ในตาราง */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.badge-timeout {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.badge-locked {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.badge-cancelled {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* ส่วนแสดงสถาปัตยกรรมแบบโต้ตอบได้ (Interactive Architecture Section) */
+.arch-diagram-card {
+  padding: 2.5rem;
+  margin-top: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.arch-nodes-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3rem 0;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .arch-nodes-grid {
+    flex-direction: column;
+    gap: 3rem;
+  }
+}
+
+.arch-node {
+  background: rgba(17, 24, 39, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.25rem;
+  width: 160px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.arch-node:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+}
+
+.arch-node-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.arch-node-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.arch-node-tech {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.arch-connection-line {
+  position: absolute;
+  top: 50%;
+  left: 80px;
+  right: 80px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  z-index: 1;
+}
+
+.arch-data-packet {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  top: -5px;
+  left: 0;
+  box-shadow: 0 0 10px var(--color-primary);
+}
+
+.animating .arch-data-packet {
+  animation: send-data 2.5s infinite linear;
+}
+
+/* ==========================================================================
+   อนิเมชั่นและคีย์เฟรมส์หลัก (Keyframes & Animations)
+   ========================================================================== */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.98); opacity: 0.85; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes send-data {
+  0% { left: 0%; background: #3b82f6; }
+  33% { background: #f59e0b; }
+  66% { background: #10b981; }
+  100% { left: 100%; background: #3b82f6; }
+}

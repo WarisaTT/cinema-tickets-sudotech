@@ -1,0 +1,72 @@
+services:
+  # บริการ MongoDB สำหรับจัดเก็บข้อมูลหลักแบบกึ่งโครงสร้าง (ภาพยนตร์, รอบฉาย, การจอง, และ Audit Logs)
+  mongodb:
+    image: mongo:6.0
+    container_name: cinema-mongodb
+    restart: always
+    ports:
+      # ผูกพอร์ตเข้ากับ 127.0.0.1 เท่านั้นตามหลักความปลอดภัย เพื่อไม่ให้บุคคลภายนอกเข้าถึงจากภายนอกเครื่องได้
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - cinema-network
+
+  # บริการ Redis สำหรับจัดการความเร็วสูง (Distributed Lock ล็อกที่นั่ง และ Pub-Sub สำหรับส่งข้อความเรียลไทม์)
+  redis:
+    image: redis:7.0-alpine
+    container_name: cinema-redis
+    restart: always
+    ports:
+      # ผูกพอร์ตเข้ากับ 127.0.0.1 เท่านั้นเพื่อความปลอดภัยในการเข้าถึง
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - cinema-network
+
+  # ส่วนหลังบ้านพัฒนาด้วย Go Gin คอยเชื่อมต่อฐานข้อมูล MongoDB และ Redis
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cinema-backend
+    restart: always
+    environment:
+      - PORT=8080
+      - MONGO_URI=mongodb://mongodb:27017
+      - DB_NAME=cinema_db
+      - REDIS_URI=redis:6379
+      - JWT_SECRET=super-secure-and-long-secret-key-for-cinema-ticket-booking
+      - MOCK_AUTH=true  # หากตั้งเป็น true จะรันระบบเข้าสู่ระบบแบบเลือกโปรไฟล์จำลองที่ทำงานได้ทันที
+      - GOOGLE_CLIENT_ID
+      - GOOGLE_CLIENT_SECRET
+      - GOOGLE_REDIRECT_URL
+      - FIREBASE_PROJECT_ID
+    depends_on:
+      - mongodb
+      - redis
+    networks:
+      - cinema-network
+
+  # ส่วนหน้าบ้านพัฒนาด้วย Vue 3 ทำหน้าที่แสดงผลและรับส่งข้อมูลผ่าน Nginx (Reverse Proxy) ไปยัง Backend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cinema-frontend
+    restart: always
+    ports:
+      - "3000:80"  # ผู้ใช้งานสามารถเข้าเว็บบนเครื่องโฮสต์ผ่านพอร์ต 3000 (http://localhost:3000)
+    depends_on:
+      - backend
+    networks:
+      - cinema-network
+
+networks:
+  cinema-network:
+    driver: bridge
+
+volumes:
+  mongo-data:
+  redis-data:
